@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Management System</title>
+    <style>
+        /* ==================== CSS SECTION ==================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --transition: 200ms ease-in-out;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ==================== HEADER ==================== */
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .header-info {
+            text-align: right;
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        /* ==================== CONTAINER ==================== */
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ==================== FORM SECTION ==================== */
+
+        .form-section {
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+
+        .form-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .form-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="date"] {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: border-color var(--transition), box-shadow var(--transition);
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        /* ==================== FILE UPLOAD ==================== */
+
+        .file-upload-section {
+            margin-bottom: 2rem;
+        }
+
+        .upload-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .drag-drop-area {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition);
+            background: rgba(99, 102, 241, 0.02);
+            position: relative;
+        }
+
+        .drag-drop-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .drag-drop-area.drag-over {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.1);
+            transform: scale(1.02);
+        }
+
+        .drag-drop-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .drag-drop-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .drag-drop-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .drag-drop-hint {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-name-display {
+            margin-top: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--success-color);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: none;
+            word-break: break-word;
+        }
+
+        .file-name-display.show {
+            display: block;
+        }
+
+        /* ==================== BUTTONS ==================== */
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.875rem 1.75rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            letter-spacing: 0.5px;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+            min-height: 44px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, var(--primary-hover) 0%, #7c3aed 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-danger {
+            background: var(--error-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            min-height: auto;
+        }
+
+        /* ==================== LOADING ANIMATION ==================== */
+
+        .loader {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==================== ALERTS ==================== */
+
+        .alert {
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .alert.show {
+            display: flex;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+            border-left: 4px solid var(--success-color);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error-color);
+            border-left: 4px solid var(--error-color);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-color);
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .alert-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .alert-close {
+            margin-left: auto;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            padding: 0;
+            min-height: auto;
+            color: inherit;
+        }
+
+        /* ==================== UPLOADED EXAMS SECTION ==================== */
+
+        .exams-section {
+            margin-top: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .search-filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+        }
+
+        .filter-select {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: border-color var(--transition);
+            font-family: inherit;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .empty-state-subtitle {
+            color: var(--text-secondary);
+        }
+
+        /* ==================== EXAM CARDS ==================== */
+
+        .exams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .exam-card {
+            background: var(--surface-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition);
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-color);
+        }
+
+        .exam-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .exam-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            word-break: break-word;
+            flex: 1;
+        }
+
+        .exam-badge {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .exam-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .meta-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .meta-value {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .files-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .files-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+        }
+
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            background: var(--background-color);
+            border-radius: var(--radius-md);
+            gap: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .file-icon {
+            font-size: 1.25rem;
+        }
+
+        .file-name {
+            flex: 1;
+            word-break: break-word;
+            color: var(--text-primary);
+        }
+
+        .file-size {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: auto;
+        }
+
+        .card-actions button {
+            flex: 1;
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-info {
+                text-align: center;
+            }
+
+            .form-section {
+                padding: 1.5rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .upload-container {
+                grid-template-columns: 1fr;
+            }
+
+            .search-filter-bar {
+                flex-direction: column;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .exams-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .card-actions {
+                flex-direction: column;
+            }
+
+            label {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ==================== ACCESSIBILITY ==================== */
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Focus visible for better accessibility */
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+    </style>
+
+    <script>
+        // ==================== JAVASCRIPT SECTION ====================
+
+        /**
+         * Main application state and configuration
+         */
+        const APP = {
+            exams: [],
+            filteredExams: [],
+            selectedFiles: {
+                question: null,
+                answer: null
+            },
+            MAX_FILE_SIZE: 10 * 1024 * 1024, // 10MB
+            ALLOWED_TYPES: ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+            ALLOWED_EXTENSIONS: ['.pdf', '.docx'],
+            STORAGE_KEY: 'exam_uploads'
+        };
+
+        /**
+         * Initialize the application on page load
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // Load exams from local storage
+            loadExamsFromStorage();
+
+            // Set up event listeners
+            setupEventListeners();
+
+            // Render initial state
+            renderExams();
+        }
+
+        /**
+         * Set up all event listeners for the application
+         */
+        function setupEventListeners() {
+            // File upload areas
+            const dragDropAreas = document.querySelectorAll('.drag-drop-area');
+            dragDropAreas.forEach((area, index) => {
+                area.addEventListener('dragover', handleDragOver);
+                area.addEventListener('dragleave', handleDragLeave);
+                area.addEventListener('drop', (e) => handleDrop(e, index));
+                area.addEventListener('click', () => triggerFileInput(index));
+            });
+
+            // Hidden file inputs
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            fileInputs.forEach((input, index) => {
+                input.addEventListener('change', (e) => handleFileSelect(e, index));
+            });
+
+            // Form submission
+            const uploadForm = document.getElementById('uploadForm');
+            if (uploadForm) {
+                uploadForm.addEventListener('submit', handleFormSubmit);
+            }
+
+            // Search input
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', handleSearch);
+            }
+
+            // Filter select
+            const filterSelect = document.getElementById('filterSubject');
+            if (filterSelect) {
+                filterSelect.addEventListener('change', handleFilter);
+            }
+        }
+
+        /**
+         * Handle drag over event for file upload
+         */
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('drag-over');
+        }
+
+        /**
+         * Handle drag leave event for file upload
+         */
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+        }
+
+        /**
+         * Handle drop event for file upload
+         */
+        function handleDrop(e, areaIndex) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                processFile(files[0], areaIndex);
+            }
+        }
+
+        /**
+         * Trigger hidden file input when drag-drop area is clicked
+         */
+        function triggerFileInput(index) {
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            fileInputs[index].click();
+        }
+
+        /**
+         * Handle file selection from input element
+         */
+        function handleFileSelect(e, index) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                processFile(files[0], index);
+            }
+        }
+
+        /**
+         * Process and validate selected file
+         */
+        function processFile(file, index) {
+            // Validation
+            if (!validateFile(file)) {
+                return;
+            }
+
+            // Store file in app state
+            if (index === 0) {
+                APP.selectedFiles.question = file;
+            } else if (index === 1) {
+                APP.selectedFiles.answer = file;
+            }
+
+            // Show file name display
+            const fileNameDisplay = document.querySelectorAll('.file-name-display')[index];
+            if (fileNameDisplay) {
+                fileNameDisplay.textContent = `✓ Selected: ${file.name} (${formatFileSize(file.size)})`;
+                fileNameDisplay.classList.add('show');
+            }
+        }
+
+        /**
+         * Validate file type and size
+         */
+        function validateFile(file) {
+            // Check file type
+            const fileExtension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+            if (!APP.ALLOWED_EXTENSIONS.includes(fileExtension)) {
+                showAlert('error', `Invalid file type. Only PDF and DOCX files are allowed. You selected: ${file.type || 'unknown'}`);
+                return false;
+            }
+
+            // Check file size
+            if (file.size > APP.MAX_FILE_SIZE) {
+                showAlert('error', `File size exceeds 10MB limit. Your file is ${formatFileSize(file.size)}`);
+                return false;
+            }
+
+            return true;
+        }
+
+        /**
+         * Format file size to readable format
+         */
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        /**
+         * Handle form submission
+         */
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            // Get form values
+            const examTitle = document.getElementById('examTitle').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const date = document.getElementById('examDate').value;
+            const questionFile = APP.selectedFiles.question;
+            const answerFile = APP.selectedFiles.answer;
+
+            // Validate form
+            if (!examTitle) {
+                showAlert('warning', 'Please enter an exam title');
+                return;
+            }
+
+            if (!subject) {
+                showAlert('warning', 'Please select a subject');
+                return;
+            }
+
+            if (!date) {
+                showAlert('warning', 'Please select an exam date');
+                return;
+            }
+
+            if (!questionFile) {
+                showAlert('warning', 'Please select a question file');
+                return;
+            }
+
+            if (!answerFile) {
+                showAlert('warning', 'Please select an answer key file');
+                return;
+            }
+
+            // Show loading state
+            const submitBtn = document.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loader"></span> Uploading...';
+
+            // Simulate upload delay (in real app, would upload to server)
+            setTimeout(() => {
+                // Create exam object
+                const exam = {
+                    id: Date.now(),
+                    title: examTitle,
+                    subject: subject,
+                    date: date,
+                    questionFile: {
+                        name: questionFile.name,
+                        size: questionFile.size,
+                        type: '📄 Question'
+                    },
+                    answerFile: {
+                        name: answerFile.name,
+                        size: answerFile.size,
+                        type: '📋 Answer Key'
+                    },
+                    uploadedAt: new Date().toLocaleDateString()
+                };
+
+                // Add to exams array
+                APP.exams.unshift(exam);
+                saveExamsToStorage();
+
+                // Reset form
+                e.target.reset();
+                document.querySelectorAll('.file-name-display').forEach(el => {
+                    el.classList.remove('show');
+                });
+
+                // Reset selected files
+                APP.selectedFiles.question = null;
+                APP.selectedFiles.answer = null;
+
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+
+                // Show success message
+                showAlert('success', `✓ "${examTitle}" uploaded successfully!`);
+
+                // Render exams
+                renderExams();
+            }, 1500);
+        }
+
+        /**
+         * Handle search functionality
+         */
+        function handleSearch(e) {
+            const searchTerm = e.target.value.toLowerCase().trim();
+
+            if (searchTerm === '') {
+                APP.filteredExams = [...APP.exams];
+            } else {
+                APP.filteredExams = APP.exams.filter(exam =>
+                    exam.title.toLowerCase().includes(searchTerm) ||
+                    exam.subject.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            renderExams();
+        }
+
+        /**
+         * Handle filter by subject
+         */
+        function handleFilter(e) {
+            const selectedSubject = e.target.value;
+
+            if (selectedSubject === '') {
+                APP.filteredExams = [...APP.exams];
+            } else {
+                APP.filteredExams = APP.exams.filter(exam => exam.subject === selectedSubject);
+            }
+
+            renderExams();
+        }
+
+        /**
+         * Delete an exam record
+         */
+        function deleteExam(id) {
+            if (confirm('Are you sure you want to delete this exam record?')) {
+                APP.exams = APP.exams.filter(exam => exam.id !== id);
+                APP.filteredExams = APP.filteredExams.filter(exam => exam.id !== id);
+                saveExamsToStorage();
+                renderExams();
+                showAlert('success', '✓ Exam record deleted successfully');
+            }
+        }
+
+        /**
+         * Render all exams to the DOM
+         */
+        function renderExams() {
+            const examsContainer = document.getElementById('examsContainer');
+            const displayExams = APP.filteredExams.length > 0 ? APP.filteredExams : APP.exams;
+
+            if (displayExams.length === 0) {
+                examsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📚</div>
+                        <div class="empty-state-title">No Exams Yet</div>
+                        <div class="empty-state-subtitle">Upload your first exam to get started</div>
+                    </div>
+                `;
+                return;
+            }
+
+            examsContainer.innerHTML = displayExams.map(exam => `
+                <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-title">${escapeHtml(exam.title)}</div>
+                        <span class="exam-badge">${escapeHtml(exam.subject)}</span>
+                    </div>
+                    
+                    <div class="exam-meta">
+                        <div class="meta-row">
+                            <span class="meta-label">📅 Date:</span>
+                            <span class="meta-value">${exam.date}</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="meta-label">⏰ Uploaded:</span>
+                            <span class="meta-value">${exam.uploadedAt}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="files-section">
+                        <div class="files-title">📁 Files</div>
+                        <div class="file-list">
+                            <div class="file-item">
+                                <span class="file-icon">📄</span>
+                                <span class="file-name">${escapeHtml(exam.questionFile.name)}</span>
+                                <span class="file-size">${formatFileSize(exam.questionFile.size)}</span>
+                            </div>
+                            <div class="file-item">
+                                <span class="file-icon">📋</span>
+                                <span class="file-name">${escapeHtml(exam.answerFile.name)}</span>
+                                <span class="file-size">${formatFileSize(exam.answerFile.size)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-actions">
+                        <button class="btn-secondary btn-small" onclick="copyExamDetails(${exam.id})">📋 Copy</button>
+                        <button class="btn-danger btn-small" onclick="deleteExam(${exam.id})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update filter options
+            updateFilterOptions();
+        }
+
+        /**
+         * Copy exam details to clipboard
+         */
+        function copyExamDetails(id) {
+            const exam = APP.exams.find(e => e.id === id);
+            if (exam) {
+                const details = `Title: ${exam.title}\nSubject: ${exam.subject}\nDate: ${exam.date}\nQuestion File: ${exam.questionFile.name}\nAnswer File: ${exam.answerFile.name}`;
+                navigator.clipboard.writeText(details).then(() => {
+                    showAlert('success', '✓ Exam details copied to clipboard');
+                });
+            }
+        }
+
+        /**
+         * Update filter options based on available subjects
+         */
+        function updateFilterOptions() {
+            const filterSelect = document.getElementById('filterSubject');
+            const subjects = [...new Set(APP.exams.map(exam => exam.subject))];
+
+            // Preserve current selection
+            const currentSelection = filterSelect.value;
+
+            // Clear and repopulate options
+            filterSelect.innerHTML = '<option value="">All Subjects</option>';
+            subjects.forEach(subject => {
+                const option = document.createElement('option');
+                option.value = subject;
+                option.textContent = subject;
+                filterSelect.appendChild(option);
+            });
+
+            filterSelect.value = currentSelection;
+        }
+
+        /**
+         * Show alert message
+         */
+        function showAlert(type, message) {
+            const alertsContainer = document.getElementById('alertsContainer');
+            const alertId = 'alert-' + Date.now();
+
+            const alert = document.createElement('div');
+            alert.id = alertId;
+            alert.className = `alert alert-${type} show`;
+
+            const icons = {
+                success: '✓',
+                error: '✕',
+                warning: '⚠'
+            };
+
+            alert.innerHTML = `
+                <span class="alert-icon">${icons[type]}</span>
+                <span>${message}</span>
+                <button class="alert-close" onclick="closeAlert('${alertId}')" aria-label="Close alert">×</button>
+            `;
+
+            alertsContainer.appendChild(alert);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => closeAlert(alertId), 5000);
+        }
+
+        /**
+         * Close alert message
+         */
+        function closeAlert(alertId) {
+            const alert = document.getElementById(alertId);
+            if (alert) {
+                alert.classList.remove('show');
+                setTimeout(() => alert.remove(), 200);
+            }
+        }
+
+        /**
+         * Save exams to local storage
+         */
+        function saveExamsToStorage() {
+            localStorage.setItem(APP.STORAGE_KEY, JSON.stringify(APP.exams));
+        }
+
+        /**
+         * Load exams from local storage
+         */
+        function loadExamsFromStorage() {
+            const stored = localStorage.getItem(APP.STORAGE_KEY);
+            if (stored) {
+                try {
+                    APP.exams = JSON.parse(stored);
+                    APP.filteredExams = [...APP.exams];
+                } catch (e) {
+                    console.error('Error loading exams from storage:', e);
+                }
+            }
+        }
+
+        /**
+         * Escape HTML to prevent XSS
+         */
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</head>
+<body>
+    <!-- ==================== HTML SECTION ==================== -->
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                <span>Exam Manager</span>
+            </div>
+            <div class="header-info">
+                <p>Organize your exam questions and answer keys</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Alerts Container -->
+        <div id="alertsContainer"></div>
+
+        <!-- Upload Form Section -->
+        <section class="form-section">
+            <h1 class="form-title">📤 Upload New Exam</h1>
+            <p class="form-subtitle">Add a new exam with questions and answer key</p>
+
+            <form id="uploadForm">
+                <!-- Basic Information -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="examTitle">Exam Title *</label>
+                        <input type="text" id="examTitle" placeholder="e.g., Biology Midterm 2024" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" required style="padding: 0.75rem; border: 2px solid var(--border-color); border-radius: var(--radius-md); font-size: 1rem; font-family: inherit;">
+                            <option value="">Select a subject</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Biology">Biology</option>
+                            <option value="History">History</option>
+                            <option value="English">English</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Economics">Economics</option>
+                            <option value="Psychology">Psychology</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="examDate">Exam Date *</label>
+                        <input type="date" id="examDate" required>
+                    </div>
+                </div>
+
+                <!-- File Upload Areas -->
+                <div class="file-upload-section">
+                    <label style="display: block; margin-bottom: 1rem; font-weight: 600;">Upload Files *</label>
+                    <div class="upload-container">
+                        <!-- Question File Upload -->
+                        <div>
+                            <div class="drag-drop-area">
+                                <span class="drag-drop-icon">📄</span>
+                                <div class="drag-drop-title">Question File</div>
+                                <div class="drag-drop-subtitle">Drag and drop your PDF or DOCX</div>
+                                <div class="drag-drop-hint">or click to browse</div>
+                            </div>
+                            <input type="file" id="questionFile" accept=".pdf,.docx" required>
+                            <div class="file-name-display"></div>
+                        </div>
+
+                        <!-- Answer Key File Upload -->
+                        <div>
+                            <div class="drag-drop-area">
+                                <span class="drag-drop-icon">📋</span>
+                                <div class="drag-drop-title">Answer Key</div>
+                                <div class="drag-drop-subtitle">Drag and drop your PDF or DOCX</div>
+                                <div class="drag-drop-hint">or click to browse</div>
+                            </div>
+                            <input type="file" id="answerFile" accept=".pdf,.docx" required>
+                            <div class="file-name-display"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="button-group">
+                    <button type="submit" class="btn-primary">
+                        <span>📤 Upload Exam</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Uploaded Exams Section -->
+        <section class="exams-section">
+            <h2 class="section-title">📚 Uploaded Exams</h2>
+
+            <!-- Search and Filter Bar -->
+            <div class="search-filter-bar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Search by title or subject..." aria-label="Search exams">
+                </div>
+                <select id="filterSubject" class="filter-select" aria-label="Filter by subject">
+                    <option value="">All Subjects</option>
+                </select>
+            </div>
+
+            <!-- Exams Grid -->
+            <div id="examsContainer" class="exams-grid">
+                <!-- Exams will be rendered here -->
+            </div>
+        </section>
+    </main>
+</body>
+</html>
